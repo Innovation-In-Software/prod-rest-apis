@@ -1,15 +1,17 @@
 from fastapi import FastAPI, Request
 import logging
+import inspect
 
 app = FastAPI()
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.CRITICAL)
 logger = logging.getLogger(__name__)
 
 
-@app.middleware("http")
+@app.middleware("http") # decorator
 async def log_requests(request: Request, call_next):
-    logger.info(f"{request.method} {request.url.path}")
+    logger.info(f"{request.method} {request.url.path}")  # DRY
+    logger.error(inspect.currentframe().f_code.co_name)
     response = await call_next(request)
     return response
 

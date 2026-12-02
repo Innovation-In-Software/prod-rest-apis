@@ -10,7 +10,7 @@ app=FastAPI()
 # ---------------------------------------------------------------------------
 # v1 — DEPRECATED but still running during the overlap window
 # ---------------------------------------------------------------------------
-redwolf = APIRouter(prefix="/v2", tags=["v1 (deprecated)"])
+redwolf = APIRouter(prefix="/v1", tags=["v1 (deprecated)"])
 
 @redwolf.get("/hello")
 async def hello_v1(response: Response):

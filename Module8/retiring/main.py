@@ -9,9 +9,9 @@ SUNSET = datetime(2026, 1, 1, tzinfo=timezone.utc)
 # ---------------------------------------------------------------------------
 # v1 — DEPRECATED but still running during the overlap window
 # ---------------------------------------------------------------------------
-v1 = APIRouter(prefix="/v1", tags=["v1 (deprecated)"])
+xyz = APIRouter(prefix="/v2", tags=["v1 (deprecated)"])
 
-@v1.get("/hello")
+@xyz.get("hello")
 async def hello_v1(response: Response):
     # Deprecation: true  -> "this endpoint is deprecated"
     # Sunset: <date>      -> "it will be removed on this date"
@@ -20,6 +20,16 @@ async def hello_v1(response: Response):
     response.headers["Sunset"] = format_datetime(SUNSET, usegmt=True)
     response.headers["Link"] = '</v2/hello>; rel="successor-version"'
     return {"message": "Hello from v1", "version": "v1"}
+
+@xyz.get("hello")
+async def goodbye(response: Response):
+    # Deprecation: true  -> "this endpoint is deprecated"
+    # Sunset: <date>      -> "it will be removed on this date"
+    # Link                -> points clients to the replacement
+    response.headers["Deprecation"] = "@1735689600"
+    response.headers["Sunset"] = format_datetime(SUNSET, usegmt=True)
+    response.headers["Link"] = '</v2/hello>; rel="successor-version"'
+    return {"message": "Goodbye", "version": "v1"}
 
 # ---------------------------------------------------------------------------
 # v2 — CURRENT

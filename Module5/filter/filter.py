@@ -11,10 +11,9 @@ class Item(BaseModel):
 
 
 class ItemOut(BaseModel):
-    id: int
     name: str
+    price: float
     # note: no password field
-
 
 @app.post("/items", response_model=ItemOut)
 async def create(item: Item):

@@ -14,7 +14,7 @@ openapi: 3.0.3
 
 info:
   # [STEP 1] — Rename the API title from "Books API" to "Loans API"
-  title: Books API
+  title: Loan API
   description: A simple API for managing books.
   version: 1.0.0
 

@@ -42,7 +42,7 @@ async def quote_v1(response: Response):
     response.headers["Deprecation"] = "true"
     response.headers["Sunset"] = format_datetime(SUNSET, usegmt=True)
     response.headers["Link"] = '</v2/quote>; rel="successor-version"'
-    return {"quote": "it was the best of times, it was the worst of times",
+    return {"quote": "it was the best of times",
             "version": "v1"}
 
 

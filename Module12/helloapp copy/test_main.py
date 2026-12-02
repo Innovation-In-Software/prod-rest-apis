@@ -1,9 +1,9 @@
 from fastapi.testclient import TestClient
 
-from main import app
+from main import somethingelse
 
 
-client = TestClient(app)
+client = TestClient(somethingelse)
 
 
 def test_read_root_returns_ok() -> None:

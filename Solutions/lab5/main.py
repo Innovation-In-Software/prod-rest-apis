@@ -22,7 +22,7 @@ class TimeReading(BaseModel):
 # TASK 2: output model — no token, adds count. This is the filter.
 class TimeReadingOut(BaseModel):
     timestamp: str
-    count: int
+    #count: int
 
 
 # TASK 2: response_model=TimeReadingOut filters every response through the
@@ -35,7 +35,7 @@ async def get_now():
     )
     # Build the returned object with the current count. token still present on
     # `reading`, but the response_model filter removes it on the way out.
-    return TimeReadingOut(timestamp=reading.timestamp, count=request_count)
+    return reading
 
 
 # TASK 1: middleware runs on every request.
